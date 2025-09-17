@@ -1,0 +1,21 @@
+wget https://github.com/sylabs/singularity/releases/download/v4.3.2/singularity-ce_4.3.2-noble_amd64.deb
+sudo apt install ./singularity-ce_4.3.2-noble_amd64.deb
+singularity --version
+
+Extract cerebras SDK into home directory and rename to Cerebras-SDK-1.4.0
+chmod +x ~/Cerebras-SDK-1.4.0/{cslc,cs_python,csdb,cs_readelf,sdk_debug_shell}
+
+# add to PATH for all future shells
+echo 'export CS_SDK_HOME="$HOME/Cerebras-SDK-1.4.0"' >> ~/.bashrc
+echo 'export PATH="$CS_SDK_HOME:$PATH"' >> ~/.bashrc
+# load it in this shell
+source ~/.bashrc
+
+# sanity check
+which cslc && cslc --version
+which cs_python && cs_python --version
+
+Unzip csl-extras tar file and rename to csl-extras.
+run a basic smoke test to verify that the included examples compile and run as expected:
+Go to SDK folder in $HOME/Cerebras-SDK-1.4.0 and run:
+sdk_debug_shell smoke csl-extras
